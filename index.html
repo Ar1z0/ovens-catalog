@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог встраиваемых духовых шкафов (чёрные, 60 см) — v3</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --card-hover: #1d212a;
+      --border: #2a2f3a;
+      --text: #eef1f7;
+      --muted: #9aa3b2;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.15);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    header {
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .note-banner {
+      margin-top: 16px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #dbeafe;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+      align-items: end;
+      background: var(--card);
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .controls label {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    select, input[type="text"] {
+      background: #101319;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 14px;
+      outline: none;
+      width: 100%;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .counter-bar {
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12.5px;
+      transition: all 0.15s;
+    }
+
+    .pill-btn:hover, .pill-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #93c5fd;
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--accent);
+      color: #93c5fd;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: #3d4556;
+      background: var(--card-hover);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-tag {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .country-tag {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--green-soft); color: #86efac; }
+    .badge-warn { background: var(--amber-soft); color: #fcd34d; }
+    .badge-budget { background: var(--accent-soft); color: #93c5fd; }
+    .badge-pro { background: var(--purple-soft); color: #d8b4fe; }
+
+    .model-title {
+      margin: 4px 0 12px;
+      font-size: 18.5px;
+      font-weight: 700;
+    }
+
+    .specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .spec-pill {
+      font-size: 12px;
+      background: #101319;
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 6px;
+      color: #cbd5e1;
+    }
+
+    .prices-box {
+      background: #11141b;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .prices-title {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .store-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      gap: 10px;
+    }
+
+    .store-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .store-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .store-name {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .store-price {
+      font-size: 13px;
+      color: #86efac;
+      font-weight: 600;
+    }
+
+    .store-price.check {
+      color: #fcd34d;
+      font-weight: 500;
+    }
+
+    .btn-link {
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+
+    .btn-link:hover { opacity: 0.88; }
+
+    .pros-cons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .list-block {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+    }
+
+    .pros {
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+    }
+
+    .cons {
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+
+    .list-block strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 13px;
+    }
+
+    .pros strong { color: #86efac; }
+    .cons strong { color: #fca5a5; }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    li { margin-bottom: 3px; }
+
+    .table-wrap {
+      margin-top: 36px;
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .table-wrap h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: #12151c;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Каталог встраиваемых электрических духовых шкафов (чёрные, 60 см)</h1>
+      <p class="subtitle">Расширенный каталог: линейки Haier, Bosch, Siemens и Samsung + лучшие китайские и европейские аналоги по соотношению цены и оснащения</p>
+      <div class="note-banner">
+        <strong>Как устроен каталог:</strong> добавлено 24 актуальные модели с прямыми ссылками на Яндекс Маркет, DNS и официальные витрины. У <strong>Siemens</strong> в РФ базовые модели в бюджете 40–50 тыс. ₽ практически не поставляются — актуальный чёрный ряд начинается с серии iQ500/iQ700 (от 85 тыс. ₽), поэтому они вынесены в старшую категорию для наглядного сравнения с Bosch, Haier и Samsung.
+      </div>
+    </header>
+
+    <div class="controls">
+      <label>
+        Бренд
+        <select id="brandFilter">
+          <option value="all">Все бренды (24 модели)</option>
+          <option value="Haier">Haier (6 моделей)</option>
+          <option value="Bosch">Bosch (5 моделей)</option>
+          <option value="Samsung">Samsung (4 модели)</option>
+          <option value="Siemens">Siemens (3 модели)</option>
+          <option value="Midea">Midea (2 модели)</option>
+          <option value="Kuppersberg">Kuppersberg (2 модели)</option>
+          <option value="Gorenje">Gorenje (1 модель)</option>
+          <option value="Hiberg">Hiberg (1 модель)</option>
+        </select>
+      </label>
+
+      <label>
+        Страна сборки
+        <select id="countryFilter">
+          <option value="all">Все страны</option>
+          <option value="Китай">Китай</option>
+          <option value="Германия">Германия</option>
+          <option value="Испания">Испания</option>
+          <option value="Польша">Польша</option>
+          <option value="Турция">Турция</option>
+          <option value="Словения">Словения</option>
+          <option value="Таиланд / Малайзия">Таиланд / Малайзия</option>
+        </select>
+      </label>
+
+      <label>
+        Ценовой сегмент
+        <select id="budgetFilter">
+          <option value="all">Любой бюджет</option>
+          <option value="cheap">До 39 000 ₽ (выгодные)</option>
+          <option value="in">40 000 – 50 000 ₽ (целевой бюджет)</option>
+          <option value="midplus">51 000 – 75 000 ₽ (чуть выше, топ-функции)</option>
+          <option value="flagship">От 76 000 ₽ (флагманы Bosch / Siemens / Samsung)</option>
+        </select>
+      </label>
+
+      <label>
+        Очистка камеры
+        <select id="cleanFilter">
+          <option value="all">Любая</option>
+          <option value="Каталитическая">Каталитическая</option>
+          <option value="Пиролитическая">Пиролитическая (пиролиз)</option>
+          <option value="Паром">Паром (гидролиз)</option>
+        </select>
+      </label>
+
+      <label>
+        Управление
+        <select id="controlFilter">
+          <option value="all">Любое</option>
+          <option value="Полный сенсор">Только полный сенсор (без ручек)</option>
+          <option value="Сенсор + ручки">Утапливаемые ручки + сенсор/дисплей</option>
+        </select>
+      </label>
+
+      <label>
+        Поиск по каталогу
+        <input type="text" id="searchInput" placeholder="Модель, термощуп, Dual Cook, TFT..." />
+      </label>
+    </div>
+
+    <div class="counter-bar">
+      <div class="quick-pills">
+        <button class="pill-btn" data-brand="Haier">Haier</button>
+        <button class="pill-btn" data-brand="Bosch">Bosch</button>
+        <button class="pill-btn" data-brand="Siemens">Siemens</button>
+        <button class="pill-btn" data-brand="Samsung">Samsung</button>
+        <button class="pill-btn" data-brand="Midea">Midea</button>
+      </div>
+      <div>
+        <span id="counterText" style="margin-right: 12px;">Показано моделей: 0</span>
+        <button class="reset-btn" id="resetBtn">Сбросить фильтры</button>
+      </div>
+    </div>
+
+    <div class="grid" id="cardsGrid"></div>
+
+    <div class="table-wrap">
+      <h2>Сводная таблица каталога</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Бренд и модель</th>
+            <th>Сборка</th>
+            <th>Объём</th>
+            <th>Очистка</th>
+            <th>Стёкол</th>
+            <th>Управление</th>
+            <th>Ориентир цены</th>
+          </tr>
+        </thead>
+        <tbody id="summaryTable"></tbody>
+      </table>
+    </div>
+
+    <footer>
+      * Цены сверены по актуальным карточкам Яндекс Маркета, DNS, Ситилинка и Онлайн Трейда. На маркетплейсах нижняя граница часто указана с учётом оплаты картой Яндекс Пэй / Ozon Картой.
+    </footer>
+  </div>
+
+  <script>
+    const ovens = [
+      // ==================== HAIER (6 МОДЕЛЕЙ) ====================
+      {
+        brand: "Haier",
+        country: "Китай",
+        countryDetail: "Китай (завод Haier)",
+        model: "Haier HOQ-A2AEN3GB / HOX-T08AMTB",
+        badge: "До 35 тыс. (300–310 °C)",
+        badgeClass: "badge-budget",
+        budgetGroup: "cheap",
+        volume: "76–78 л",
+        cleaning: "Каталитическая / паром",
+        glasses: "3 стекла",
+        telescopic: "Есть",
+        controlType: "Полный сенсор",
+        control: "Сенсорная панель + дисплей",
+        summaryPrice: "29 506 – 34 999 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет — HOQ-A2AEN3GB (78 л, 300 °C)",
+            price: "29 506 ₽ (с Яндекс Пэй)",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Haier%20HOQ-A2AEN3GB"
+          },
+          {
+            name: "Яндекс Маркет — HOX-T08AMTB (каталитика, AirFry, 310 °C)",
+            price: "34 889 ₽ (офиц. сайт Haier — 34 999 ₽)",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Haier%20HOX-T08AMTB"
+          }
+        ],
+        pros: [
+          "У модели HOX-T08AMTB за ~35 тыс. ₽ есть каталитическая очистка, 3 стекла, телескопы, сенсор и нагрев до 310 °C",
+          "Встроенные программы аэрогриля (AirFry), расстойки теста и сушки овощей",
+          "Огромный объём камеры 76–78 л при стандартных габаритах встройки"
+        ],
+        cons: [
+          "Нет термощупа и парогенератора (они появляются в серии K3Q/P16)"
+        ]
+      },
+      {
+        brand: "Haier",
+        country: "Китай",
+        countryDetail: "Китай (завод Haier)",
+        model: "Haier HOQ-K3QSN5GB",
+        badge: "Хит 40–46 тыс. (пар + каталитика)",
+        badgeClass: "badge-ok",
+        budgetGroup: "in",
+        volume: "78 л",
+        cleaning: "Каталитическая + паром",
+        glasses: "2 стекла",
+        telescopic: "Есть",
+        controlType: "Сенсор + ручки",
+        control: "Утапливаемые ручки + сенсор",
+        summaryPrice: "41 539 – 46 034 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет (поиск модели)",
+            price: "45 004 ₽ (офиц. магазин Haier — 44 999 ₽)",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Haier%20HOQ-K3QSN5GB"
+          },
+          {
+            name: "DNS (код 9322006)",
+            price: "Уточнить по городу",
+            check: true,
+            url: "https://www.dns-shop.ru/product/1e14f479279bc6fb/elektriceskij-duhovoj-skaf-haier-hoq-k3qsn5gb-cernyj/"
+          }
+        ],
+        pros: [
+          "Редкое сочетание за 45 тыс. ₽: каталитическая очистка + полноценное приготовление с паром + нагрев 300 °C",
+          "Огромная камера 78 л и телескопические направляющие в комплекте",
+          "Высокий рейтинг покупателей (4.9 на Маркете)"
+        ],
+        cons: [
+          "Всего 2 стекла в дверце — внешний фасад греется сильнее, чем у 3-стекольных моделей"
+        ]
+      },
+      {
+        brand: "Haier",
+        country: "Китай",
+        countryDetail: "Китай (завод Haier)",
+        model: "Haier HOQ-P16AS5GB",
+        badge: "Artisan Steam (43–48 тыс.)",
+        badgeClass: "badge-ok",
+        budgetGroup: "in",
+        volume: "72 л",
+        cleaning: "Паром (гидролиз)",
+        glasses: "3 стекла",
+        telescopic: "Есть",
+        controlType: "Полный сенсор",
+        control: "Сенсорный блок",
+        summaryPrice: "42 826 – 47 977 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет (поиск модели)",
+            price: "42 826 – 47 977 ₽",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Haier%20HOQ-P16AS5GB"
+          }
+        ],
+        pros: [
+          "Полностью чёрный стеклянный фасад с сенсорным управлением без крутилок",
+          "Встроенный парогенератор Artisan Steam для выпечки и сочного мяса",
+          "3 стекла в дверце и телескопические направляющие"
+        ],
+        cons: [
+          "Нет каталитических панелей (в отличие от старшей версии P16AN5GBU)"
+        ]
+      },
+      {
+        brand: "Haier",
+        country: "Китай",
+        countryDetail: "Китай (завод Haier)",
+        model: "Haier HOQ-P16AN5GBU",
+        badge: "Лучший апгрейд (51–60 тыс.)",
+        badgeClass: "badge-pro",
+        budgetGroup: "midplus",
+        volume: "72 л",
+        cleaning: "Каталитическая + паром",
+        glasses: "3 стекла",
+        telescopic: "На 2 уровнях",
+        controlType: "Полный сенсор",
+        control: "Полный сенсор + Wi-Fi (EVO)",
+        summaryPrice: "51 331 – 59 999 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет (поиск модели)",
+            price: "51 331 – 52 940 ₽",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Haier%20HOQ-P16AN5GBU"
+          },
+          {
+            name: "DNS (код 9253459)",
+            price: "59 999 ₽",
+            check: false,
+            url: "https://www.dns-shop.ru/product/b7acb8966a6bd71c/elektriceskij-duhovoj-skaf-haier-hoq-p16an5gbu-cernyj/"
+          }
+        ],
+        pros: [
+          "Всего на ~2–3 тыс. ₽ дороже бюджета на Маркете, но по оснащению это предфлагман",
+          "Каталитика + пар, термощуп, нагрев 300 °C, доводчик дверцы и телескопы сразу на 2 уровнях",
+          "Полностью чёрное стекло + управление через приложение EVO"
+        ],
+        cons: [
+          "В DNS заметно дороже, чем на маркетплейсах"
+        ]
+      },
+      {
+        brand: "Haier",
+        country: "Китай",
+        countryDetail: "Китай (завод Haier)",
+        model: "Haier HOQ-F6QSB4GBU",
+        badge: "Флагман серии F6 (55–66 тыс.)",
+        badgeClass: "badge-pro",
+        budgetGroup: "midplus",
+        volume: "72 л",
+        cleaning: "Каталитическая + паром",
+        glasses: "3 стекла",
+        telescopic: "На 2 уровнях",
+        controlType: "Полный сенсор",
+        control: "Сенсорный экран + Wi-Fi",
+        summaryPrice: "55 018 – 66 210 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет (поиск модели)",
+            price: "от 55 018 ₽ (на Ozon) до 66 210 ₽",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Haier%20HOQ-F6QSB4GBU"
+          },
+          {
+            name: "DNS (код 9357679)",
+            price: "Уточнить наличие по городу",
+            check: true,
+            url: "https://www.dns-shop.ru/product/0776a0c08855591a/elektriceskij-duhovoj-skaf-haier-hoq-f6qsb4gbu-cernyj/"
+          }
+        ],
+        pros: [
+          "Премиальный сенсорный дисплей, плавный доводчик SoftClose, 3 стекла, термощуп",
+          "Каталитическая + паровая очистка и телескопы на 2 уровнях"
+        ],
+        cons: [
+          "Переплата относительно P16AN5GBU при почти идентичной технической базе"
+        ]
+      },
+      {
+        brand: "Haier",
+        country: "Китай",
+        countryDetail: "Китай (завод Haier)",
+        model: "Haier HOQ-K3QNP6GB",
+        badge: "Пиролиз + 300 °C (69 тыс.)",
+        badgeClass: "badge-pro",
+        budgetGroup: "midplus",
+        volume: "78 л",
+        cleaning: "Пиролитическая + паром",
+        glasses: "4 стекла",
+        telescopic: "Есть",
+        controlType: "Полный сенсор",
+        control: "Полный сенсор",
+        summaryPrice: "69 815 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет (поиск модели)",
+            price: "около 69 815 ₽",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Haier%20HOQ-K3QNP6GB"
+          }
+        ],
+        pros: [
+          "Настоящая пиролитическая очистка (выжигание жира при сверхвысокой температуре) + 4 стекла дверцы",
+          "Огромная камера 78 л, пар и разогрев до 300 °C"
+        ],
+        cons: [
+          "Выходит за рамки 50 тыс. ₽ на ~19 тыс. ₽"
+        ]
+      },
+
+      // ==================== BOSCH (5 МОДЕЛЕЙ) ====================
+      {
+        brand: "Bosch",
+        country: "Турция",
+        countryDetail: "Турция (завод BSH)",
+        model: "Bosch HBF514BB1T (Serie 4)",
+        badge: "Доступный Bosch (34–40 тыс.)",
+        badgeClass: "badge-budget",
+        budgetGroup: "cheap",
+        volume: "66 л",
+        cleaning: "Паром (гидролиз)",
+        glasses: "3 стекла",
+        telescopic: "Опционально",
+        controlType: "Сенсор + ручки",
+        control: "Утапливаемые ручки + LED",
+        summaryPrice: "33 590 – 40 320 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет (поиск модели)",
+            price: "33 590 – 38 711 ₽ (с Яндекс Пэй)",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Bosch%20HBF514BB1T"
+          },
+          {
+            name: "DNS (поиск модели)",
+            price: "Уточнить по городу",
+            check: true,
+            url: "https://www.dns-shop.ru/search/?q=Bosch+HBF514BB1T"
+          }
+        ],
+        pros: [
+          "Фирменный 3D-горячий воздух Bosch Serie 4 дешевле 40 тыс. ₽",
+          "Чёрный стеклянный фасад и 3 стекла в дверце"
+        ],
+        cons: [
+          "Нет каталитической очистки и телескопических направляющих в базовой поставке"
+        ]
+      },
+      {
+        brand: "Bosch",
+        country: "Польша",
+        countryDetail: "Польша (завод BSH)",
+        model: "Bosch HBA534EB3 (Serie 4)",
+        badge: "Bosch с каталитикой (38–44 тыс.)",
+        badgeClass: "badge-ok",
+        budgetGroup: "in",
+        volume: "71 л",
+        cleaning: "Каталитическая (EcoClean)",
+        glasses: "3 стекла",
+        telescopic: "Есть (1 уровень)",
+        controlType: "Сенсор + ручки",
+        control: "Утапливаемые ручки + дисплей",
+        summaryPrice: "37 628 – 43 355 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет (поиск модели)",
+            price: "37 628 – 43 355 ₽ (с Пэй; без Пэй до 56 тыс.)",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Bosch%20HBA534EB3"
+          },
+          {
+            name: "DNS (поиск модели)",
+            price: "Уточнить наличие",
+            check: true,
+            url: "https://www.dns-shop.ru/search/?q=Bosch+HBA534EB3"
+          }
+        ],
+        pros: [
+          "Европейская сборка (Польша), объём XXL 71 л, 3D-горячий воздух",
+          "Каталитическая задняя панель EcoClean Direct и телескопические направляющие в комплекте",
+          "Укладывается в 40–44 тыс. ₽ при покупке у проверенных продавцов на Маркете"
+        ],
+        cons: [
+          "Классические утапливаемые крутилки вместо сенсорной панели",
+          "Параллельный импорт — гарантия 1 год от продавца"
+        ]
+      },
+      {
+        brand: "Bosch",
+        country: "Испания",
+        countryDetail: "Испания / Польша (Serie 6)",
+        model: "Bosch HBG536EB4 (Serie 6)",
+        badge: "Bosch Serie 6 + AirFry (52–54 тыс.)",
+        badgeClass: "badge-pro",
+        budgetGroup: "midplus",
+        volume: "71 л",
+        cleaning: "Каталитическая + паром",
+        glasses: "3 стекла",
+        telescopic: "Есть (1 уровень)",
+        controlType: "Сенсор + ручки",
+        control: "Утапливаемые ручки + белый ЖК",
+        summaryPrice: "52 188 – 53 799 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет (поиск модели)",
+            price: "от 53 309 ₽ (в Ситилинке 53 450 ₽, Онлайн Трейд 53 799 ₽)",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Bosch%20HBG536EB4"
+          },
+          {
+            name: "DNS (код 9369105)",
+            price: "Уточнить по городу",
+            check: true,
+            url: "https://www.dns-shop.ru/product/a3bd676599b115eb/elektriceskij-duhovoj-skaf-bosch-hbg536eb4-cernyj/"
+          }
+        ],
+        pros: [
+          "Уже 6-я серия Bosch с улучшенным белым ЖК-дисплеем и 10 автопрограммами AutoPilot 10",
+          "Есть режим аэрогриля (AirFry), каталитика EcoClean + гидролиз и телескопы",
+          "Стабильно есть в наличии в Ситилинке, Онлайн Трейде и на Маркете около 53.5 тыс. ₽"
+        ],
+        cons: [
+          "Чуть выше 50 тыс. ₽ (на ~3.5 тыс.) и всё ещё с утапливаемыми ручками"
+        ]
+      },
+      {
+        brand: "Bosch",
+        country: "Испания",
+        countryDetail: "Испания (Serie 6)",
+        model: "Bosch HBG578EB3 (Serie 6)",
+        badge: "Пиролиз + 4 стекла (70–78 тыс.)",
+        badgeClass: "badge-pro",
+        budgetGroup: "midplus",
+        volume: "71 л",
+        cleaning: "Пиролитическая + паром",
+        glasses: "4 стекла",
+        telescopic: "Есть",
+        controlType: "Сенсор + ручки",
+        control: "Утапливаемые ручки + ЖК-дисплей",
+        summaryPrice: "70 655 – 78 751 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет (поиск модели)",
+            price: "70 655 – 78 751 ₽",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Bosch%20HBG578EB3"
+          },
+          {
+            name: "DNS (поиск модели)",
+            price: "Уточнить по городу",
+            check: true,
+            url: "https://www.dns-shop.ru/search/?q=Bosch+HBG578EB3"
+          }
+        ],
+        pros: [
+          "Пиролитическая самоочистка + 4 стекла дверцы (фасад остаётся прохладным даже при 480 °C пиролиза)",
+          "30 автопрограмм AutoPilot 30, режим AirFry и плавный доводчик SoftClose"
+        ],
+        cons: [
+          "Цена ~71 тыс. ₽ (на 21 тыс. дороже целевого бюджета)"
+        ]
+      },
+      {
+        brand: "Bosch",
+        country: "Германия",
+        countryDetail: "Германия (Serie 8)",
+        model: "Bosch HBG7341B1 / HBG7341B2 (Serie 8)",
+        badge: "Флагман Германия (90–105 тыс.)",
+        badgeClass: "badge-warn",
+        budgetGroup: "flagship",
+        volume: "71 л",
+        cleaning: "Каталитическая + паром",
+        glasses: "3 стекла",
+        telescopic: "Опционально",
+        controlType: "Полный сенсор",
+        control: "Сенсорное кольцо + TFT-экран",
+        summaryPrice: "90 170 – 105 000 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет — HBG7341B1",
+            price: "от 90 170 ₽",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Bosch%20HBG7341B1"
+          },
+          {
+            name: "DNS — HBG7341B2",
+            price: "Уточнить наличие",
+            check: true,
+            url: "https://www.dns-shop.ru/product/6010a5f25de2dd73/elektriceskij-duhovoj-skaf-bosch-hbg7341b2-cernyj/"
+          }
+        ],
+        pros: [
+          "Оригинальная немецкая сборка (Serie 8) с фирменным цифровым сенсорным кольцом",
+          "Интеграция с Home Connect, идеально точный контроль температуры и премиальный дизайн"
+        ],
+        cons: [
+          "Вдвое дороже бюджета 40–50 тыс. ₽"
+        ]
+      },
+
+      // ==================== SAMSUNG (4 МОДЕЛИ) ====================
+      {
+        brand: "Samsung",
+        country: "Таиланд / Малайзия",
+        countryDetail: "Таиланд / Малайзия",
+        model: "Samsung NV68A1110BB / NV68A1110RB",
+        badge: "Базовый чёрный Samsung (38–46 тыс.)",
+        badgeClass: "badge-ok",
+        budgetGroup: "in",
+        volume: "68 л",
+        cleaning: "Паром (гидролиз)",
+        glasses: "3 стекла",
+        telescopic: "Нет",
+        controlType: "Сенсор + ручки",
+        control: "Утапливаемые ручки + LED",
+        summaryPrice: "38 515 – 45 628 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет — NV68A1110BB",
+            price: "38 930 ₽ (Онлайн Трейд на Маркете)",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Samsung%20NV68A1110BB"
+          },
+          {
+            name: "Яндекс Маркет — NV68A1110RB/WT",
+            price: "45 628 ₽",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Samsung%20NV68A1110RB%2FWT"
+          }
+        ],
+        pros: [
+          "Самый доступный актуальный чёрный Samsung в бюджет 40–46 тыс. ₽",
+          "Привычная логика управления и 3 стекла в дверце"
+        ],
+        cons: [
+          "Нет каталитической панели и телескопических направляющих (в отличие от версии 1145RK)"
+        ]
+      },
+      {
+        brand: "Samsung",
+        country: "Таиланд / Малайзия",
+        countryDetail: "Таиланд / Малайзия",
+        model: "Samsung NV68A1145RK/WT",
+        badge: "Наследник вашего (43–52 тыс.)",
+        badgeClass: "badge-ok",
+        budgetGroup: "in",
+        volume: "68 л",
+        cleaning: "Каталитическая",
+        glasses: "3 стекла",
+        telescopic: "Есть (1 уровень)",
+        controlType: "Сенсор + ручки",
+        control: "Утапливаемые ручки + LED",
+        summaryPrice: "43 299 – 52 427 ₽",
+        stores: [
+          {
+            name: "DNS (код 4741922)",
+            price: "43 299 ₽ (под заказ / остатки)",
+            check: true,
+            url: "https://www.dns-shop.ru/product/4559791239c23332/elektriceskij-duhovoj-skaf-samsung-nv68a1145rkwt-cernyj/"
+          },
+          {
+            name: "Яндекс Маркет (поиск модели)",
+            price: "50 037 – 52 427 ₽",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Samsung%20NV68A1145RK%2FWT"
+          }
+        ],
+        pros: [
+          "Есть каталитическая очистка, телескопические направляющие и 3 стекла",
+          "Максимально похож на старые Samsung по ощущениям и управлению"
+        ],
+        cons: [
+          "Параллельный импорт — короткая гарантия продавца, а по цене ~50 тыс. уступает китайским моделям по функционалу"
+        ]
+      },
+      {
+        brand: "Samsung",
+        country: "Таиланд / Малайзия",
+        countryDetail: "Таиланд / Малайзия (Bespoke)",
+        model: "Samsung NV7B4245VAK/WT (Dual Cook)",
+        badge: "Dual Cook + Wi-Fi (50–58 тыс.)",
+        badgeClass: "badge-pro",
+        budgetGroup: "midplus",
+        volume: "76 л",
+        cleaning: "Каталитическая + паром",
+        glasses: "2 стекла",
+        telescopic: "Есть",
+        controlType: "Сенсор + ручки",
+        control: "Сенсорная панель + 2 ручки + Wi-Fi",
+        summaryPrice: "50 251 – 58 105 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет (поиск модели)",
+            price: "50 251 – 58 105 ₽ (Онлайн Трейд — 56 960 ₽)",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Samsung%20NV7B4245VAK%2FWT"
+          }
+        ],
+        pros: [
+          "Технология Dual Cook: камера делится термоперегородкой на 2 независимые зоны с разной температурой",
+          "76 литров, каталитика, Air Sous Vide, Natural Steam, Wi-Fi (SmartThings) и доводчик SoftClose",
+          "Если поймать за 50–56 тыс. ₽ — один из самых технологичных вариантов за эти деньги"
+        ],
+        cons: [
+          "2-слойное стекло в дверце вместо 3-слойного"
+        ]
+      },
+      {
+        brand: "Samsung",
+        country: "Таиланд / Малайзия",
+        countryDetail: "Таиланд / Малайзия (Bespoke)",
+        model: "Samsung NV7B5645TAK/WT (Dual Cook Flex)",
+        badge: "Двойная дверца Flex (62–69 тыс.)",
+        badgeClass: "badge-pro",
+        budgetGroup: "midplus",
+        volume: "76 л",
+        cleaning: "Каталитическая + паром",
+        glasses: "3 стекла",
+        telescopic: "Есть",
+        controlType: "Полный сенсор",
+        control: "Сенсорный экран + 1 ручка + Wi-Fi",
+        summaryPrice: "62 359 – 68 833 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет (поиск модели)",
+            price: "62 359 – 68 833 ₽ (Онлайн Трейд)",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Samsung%20NV7B5645TAK%2FWT"
+          }
+        ],
+        pros: [
+          "Фирменная раздельная дверца Dual Cook Flex: можно открыть только верхнюю половину духовки, не выпуская жар снизу",
+          "Почти полностью сенсорный чёрный фасад Bespoke, каталитика, 76 л и Wi-Fi"
+        ],
+        cons: [
+          "Цена 62–69 тыс. ₽ (выше целевого бюджета 40–50 тыс. ₽)"
+        ]
+      },
+
+      // ==================== SIEMENS (3 МОДЕЛИ) ====================
+      {
+        brand: "Siemens",
+        country: "Испания",
+        countryDetail: "Испания (завод BSH)",
+        model: "Siemens HB578GBS3 (iQ500)",
+        badge: "Входной Siemens в РФ (85–89 тыс.)",
+        badgeClass: "badge-warn",
+        budgetGroup: "flagship",
+        volume: "71 л",
+        cleaning: "Пиролитическая + паром",
+        glasses: "4 стекла",
+        telescopic: "Есть (1 уровень)",
+        controlType: "Сенсор + ручки",
+        control: "Утапливаемые ручки + ЖК",
+        summaryPrice: "85 596 – 88 559 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет (поиск модели)",
+            price: "85 596 – 88 559 ₽ (с Яндекс Пэй)",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Siemens%20HB578GBS3"
+          }
+        ],
+        pros: [
+          "Европейская сборка (Испания), серия iQ500 с пиролитической очисткой activeClean",
+          "4 стекла в дверце, 30 автопрограмм cookControl30 и телескопические направляющие",
+          "Самый доступный из актуальных полноразмерных Siemens на российском рынке"
+        ],
+        cons: [
+          "Сильно дороже 50 тыс. ₽ (от 85.5 тыс. ₽), дизайн комбинированный (чёрный + нерж. сталь)"
+        ]
+      },
+      {
+        brand: "Siemens",
+        country: "Германия",
+        countryDetail: "Германия (завод BSH)",
+        model: "Siemens HB734G1B1 (iQ700)",
+        badge: "Чёрный iQ700 Германия (98–106 тыс.)",
+        badgeClass: "badge-warn",
+        budgetGroup: "flagship",
+        volume: "71 л",
+        cleaning: "Каталитическая + паром",
+        glasses: "3 стекла",
+        telescopic: "Опционально",
+        controlType: "Полный сенсор",
+        control: "Полностью сенсорный TFT-экран",
+        summaryPrice: "98 081 – 105 852 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет (поиск модели)",
+            price: "98 081 – 105 852 ₽",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Siemens%20HB734G1B1"
+          },
+          {
+            name: "DNS (код 9369146)",
+            price: "Уточнить наличие",
+            check: true,
+            url: "https://www.dns-shop.ru/product/67e4e60fcdb3d718/elektriceskij-duhovoj-skaf-siemens-hb734g1b1-cernyj/"
+          }
+        ],
+        pros: [
+          "Эталонный минималистичный дизайн полностью в чёрном стекле (серия iQ700, Германия)",
+          "Нагрев до 300 °C, каталитическая задняя стенка ecoClean Plus + гидролиз humidClean",
+          "Удобный сенсорный TFT-дисплей без механических ручек и Home Connect"
+        ],
+        cons: [
+          "Бюджет около 100 тыс. ₽"
+        ]
+      },
+      {
+        brand: "Siemens",
+        country: "Германия",
+        countryDetail: "Германия (завод BSH)",
+        model: "Siemens HB774G1B1 (iQ700 Пиролиз)",
+        badge: "Топ Siemens iQ700 (106–119 тыс.)",
+        badgeClass: "badge-warn",
+        budgetGroup: "flagship",
+        volume: "71 л",
+        cleaning: "Пиролитическая + паром",
+        glasses: "4 стекла",
+        telescopic: "Опционально",
+        controlType: "Полный сенсор",
+        control: "Полностью сенсорный TFT-экран",
+        summaryPrice: "106 713 – 119 172 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет (поиск модели)",
+            price: "106 713 – 119 172 ₽",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Siemens%20HB774G1B1"
+          }
+        ],
+        pros: [
+          "Полностью чёрный iQ700 с пиролитической очисткой activeClean и 4 стёклами дверцы",
+          "Немецкая сборка, 300 °C, плавный доводчик softMove и управление со смартфона"
+        ],
+        cons: [
+          "Премиальный ценник свыше 105 тыс. ₽"
+        ]
+      },
+
+      // ==================== ДРУГИЕ ТОП-БРЕНДЫ КАТАЛОГА (MIDEA, GORENJE, KUPPERSBERG, HIBERG) ====================
+      {
+        brand: "Midea",
+        country: "Китай",
+        countryDetail: "Китай (завод Midea)",
+        model: "Midea MO 78100 C GB",
+        badge: "Оптимум 41–43 тыс. (сенсор + каталитика)",
+        badgeClass: "badge-ok",
+        budgetGroup: "in",
+        volume: "70 л",
+        cleaning: "Каталитическая",
+        glasses: "3 стекла",
+        telescopic: "Есть",
+        controlType: "Полный сенсор",
+        control: "Полностью сенсорный + LED",
+        summaryPrice: "40 990 – 43 099 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет (поиск предложений)",
+            price: "40 990 – 43 099 ₽",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Midea%20MO%2078100%20C%20GB"
+          },
+          {
+            name: "DNS (код 8113592)",
+            price: "Уточнить по городу",
+            check: true,
+            url: "https://www.dns-shop.ru/product/0c79a84e8bef3330/elektriceskij-duhovoj-skaf-midea-mo-78100-c-gb-cernyj/"
+          }
+        ],
+        pros: [
+          "Прямое попадание в ваш запрос: полностью сенсорный чёрный фасад + каталитическая очистка + 3 стекла за ~41–43 тыс. ₽",
+          "Телескопические направляющие в базе и собственное производство завода Midea"
+        ],
+        cons: [
+          "Максимальная температура 250 °C"
+        ]
+      },
+      {
+        brand: "Midea",
+        country: "Китай",
+        countryDetail: "Китай (завод Midea)",
+        model: "Midea MO715103GB",
+        badge: "280 °C + термощуп (42–48 тыс.)",
+        badgeClass: "badge-ok",
+        budgetGroup: "in",
+        volume: "72 л",
+        cleaning: "Каталитическая + паром",
+        glasses: "3 стекла",
+        telescopic: "Есть",
+        controlType: "Сенсор + ручки",
+        control: "Утапливаемые ручки + сенсор",
+        summaryPrice: "42 314 – 48 781 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет (поиск)",
+            price: "42 314 – 48 781 ₽",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Midea%20MO715103GB"
+          },
+          {
+            name: "DNS (поиск модели)",
+            price: "47 999 ₽",
+            check: false,
+            url: "https://www.dns-shop.ru/search/?q=Midea+MO715103GB"
+          }
+        ],
+        pros: [
+          "Нагрев 280 °C, термощуп, каталитика + пар, 3 стекла и высокая надёжность по статистике DNS (99.8%)"
+        ],
+        cons: [
+          "Гибридное управление с утапливаемыми ручками"
+        ]
+      },
+      {
+        brand: "Gorenje",
+        country: "Словения",
+        countryDetail: "Словения (Европа)",
+        model: "Gorenje BOS6737E06B / BOSX6737E06BG",
+        badge: "Европа: 77 л и 300 °C (38–48 тыс.)",
+        badgeClass: "badge-ok",
+        budgetGroup: "in",
+        volume: "77 л",
+        cleaning: "Паром (AquaClean)",
+        glasses: "2 стекла",
+        telescopic: "В версии X / BG",
+        controlType: "Сенсор + ручки",
+        control: "Сенсор IconLED + утапливаемые ручки",
+        summaryPrice: "37 925 – 47 575 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет (поиск модели)",
+            price: "37 925 – 47 575 ₽",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Gorenje%20BOS6737E06B"
+          },
+          {
+            name: "DNS (поиск модели)",
+            price: "39 999 ₽ (остатки)",
+            check: true,
+            url: "https://www.dns-shop.ru/search/?q=Gorenje+BOS6737E06B"
+          }
+        ],
+        pros: [
+          "Словенская сборка, сводчатая камера HomeMade 77 л и режим пиццы 300 °C"
+        ],
+        cons: [
+          "2 стекла в базовой дверце и отсутствие каталитических панелей"
+        ]
+      },
+      {
+        brand: "Kuppersberg",
+        country: "Китай",
+        countryDetail: "Китай (High-Tech)",
+        model: "Kuppersberg HF 678 B / HT 617 B",
+        badge: "С режимом аэрогриля (42–59 тыс.)",
+        badgeClass: "badge-ok",
+        budgetGroup: "in",
+        volume: "70–72 л",
+        cleaning: "Паром (гидролиз)",
+        glasses: "3 стекла",
+        telescopic: "Есть",
+        controlType: "Полный сенсор",
+        control: "Сенсорный экран (в HT 617 B)",
+        summaryPrice: "41 926 – 59 525 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет — HF 678 B (41 926 ₽)",
+            price: "41 926 ₽ (с Яндекс Пэй)",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Kuppersberg%20HF%20678%20B"
+          },
+          {
+            name: "Яндекс Маркет — HT 617 B (Full Touch, 59 525 ₽)",
+            price: "59 525 ₽",
+            check: false,
+            url: "https://market.yandex.ru/search?text=Kuppersberg%20HT%20617%20B"
+          }
+        ],
+        pros: [
+          "Режим Air Fry (аэрогриль), 3 стекла дверцы и выразительный чёрный дизайн"
+        ],
+        cons: [
+          "Только паровая очистка без каталитики"
+        ]
+      },
+      {
+        brand: "Hiberg",
+        country: "Китай",
+        countryDetail: "Китай (фабричная сборка)",
+        model: "Hiberg S-VMF 6515 B SMART",
+        badge: "Цветной TFT + 68 программ (56 тыс.)",
+        badgeClass: "badge-pro",
+        budgetGroup: "midplus",
+        volume: "66 л",
+        cleaning: "Паром (гидролиз)",
+        glasses: "3 стекла",
+        telescopic: "Есть",
+        controlType: "Полный сенсор",
+        control: "Цветной сенсорный TFT-экран",
+        summaryPrice: "56 371 ₽",
+        stores: [
+          {
+            name: "Яндекс Маркет (поиск модели)",
+            price: "56 371 ₽ (с Яндекс Пэй)",
+            check: false,
+            url: "https://market.yandex.ru/search?text=HIBERG%20S-VMF%206515%20B%20SMART"
+          }
+        ],
+        pros: [
+          "Крупный цветной сенсорный экран как у флагманов за 120+ тыс. ₽, приготовление на пару и 68 авторецептов"
+        ],
+        cons: [
+          "Нет каталитической очистки и объём 66 л"
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("cardsGrid");
+    const tableBody = document.getElementById("summaryTable");
+    const brandFilter = document.getElementById("brandFilter");
+    const countryFilter = document.getElementById("countryFilter");
+    const budgetFilter = document.getElementById("budgetFilter");
+    const cleanFilter = document.getElementById("cleanFilter");
+    const controlFilter = document.getElementById("controlFilter");
+    const searchInput = document.getElementById("searchInput");
+    const counterText = document.getElementById("counterText");
+    const resetBtn = document.getElementById("resetBtn");
+    const pillBtns = document.querySelectorAll(".pill-btn");
+
+    function syncPills() {
+      pillBtns.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.brand === brandFilter.value);
+      });
+    }
+
+    function render() {
+      const brandVal = brandFilter.value;
+      const countryVal = countryFilter.value;
+      const budgetVal = budgetFilter.value;
+      const cleanVal = cleanFilter.value;
+      const controlVal = controlFilter.value;
+      const query = searchInput.value.trim().toLowerCase();
+
+      syncPills();
+
+      const filtered = ovens.filter(item => {
+        if (brandVal !== "all" && item.brand !== brandVal) return false;
+        if (countryVal !== "all" && item.country !== countryVal) return false;
+        if (budgetVal !== "all" && item.budgetGroup !== budgetVal) return false;
+        if (cleanVal !== "all" && !item.cleaning.toLowerCase().includes(cleanVal.toLowerCase())) return false;
+        if (controlVal !== "all" && item.controlType !== controlVal) return false;
+        if (query) {
+          const blob = [
+            item.brand, item.country, item.countryDetail, item.model,
+            item.volume, item.cleaning, item.control,
+            ...item.pros, ...item.cons
+          ].join(" ").toLowerCase();
+          if (!blob.includes(query)) return false;
+        }
+        return true;
+      });
+
+      counterText.textContent = `Показано моделей: ${filtered.length} из ${ovens.length}`;
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="brand-row">
+                <span class="brand-tag">${item.brand}</span>
+                <span class="country-tag">Сборка: ${item.countryDetail}</span>
+              </div>
+              <span class="badge ${item.badgeClass}">${item.badge}</span>
+            </div>
+            <h2 class="model-title">${item.model}</h2>
+            <div class="specs">
+              <span class="spec-pill">Объём: ${item.volume}</span>
+              <span class="spec-pill">${item.cleaning}</span>
+              <span class="spec-pill">${item.glasses}</span>
+              <span class="spec-pill">Телескопы: ${item.telescopic}</span>
+              <span class="spec-pill">${item.control}</span>
+            </div>
+
+            <div class="prices-box">
+              <div class="prices-title">Проверенные ссылки и цены</div>
+              ${item.stores.map(st => `
+                <div class="store-row">
+                  <div class="store-info">
+                    <span class="store-name">${st.name}</span>
+                    <span class="store-price ${st.check ? "check" : ""}">${st.price}</span>
+                  </div>
+                  <a class="btn-link" href="${st.url}" target="_blank" rel="noopener noreferrer">Открыть</a>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="pros-cons">
+            <div class="list-block pros">
+              <strong>Плюсы</strong>
+              <ul>${item.pros.map(p => `<li>${p}</li>`).join("")}</ul>
+            </div>
+            <div class="list-block cons">
+              <strong>Минусы и нюансы</strong>
+              <ul>${item.cons.map(c => `<li>${c}</li>`).join("")}</ul>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      tableBody.innerHTML = filtered.map(item => `
+        <tr>
+          <td><strong>${item.model}</strong></td>
+          <td>${item.country}</td>
+          <td>${item.volume}</td>
+          <td>${item.cleaning}</td>
+          <td>${item.glasses}</td>
+          <td>${item.control}</td>
+          <td>${item.summaryPrice}</td>
+        </tr>
+      `).join("");
+    }
+
+    [brandFilter, countryFilter, budgetFilter, cleanFilter, controlFilter].forEach(el =>
+      el.addEventListener("change", render)
+    );
+    searchInput.addEventListener("input", render);
+
+    pillBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        brandFilter.value = (brandFilter.value === btn.dataset.brand) ? "all" : btn.dataset.brand;
+        render();
+      });
+    });
+
+    resetBtn.addEventListener("click", () => {
+      brandFilter.value = "all";
+      countryFilter.value = "all";
+      budgetFilter.value = "all";
+      cleanFilter.value = "all";
+      controlFilter.value = "all";
+      searchInput.value = "";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
